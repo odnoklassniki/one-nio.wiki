@@ -4,4 +4,4 @@ one-nio is a network communication library for java we use at odnoklassniki to b
 
 Or you can look at the slides at http://www.slideshare.net/AndreiPangin/pangin-highload
 
-Or, read the FAQ: [here](one-nio-Serialization-FAQ)
+Or, read the FAQ: [here](https://github.com/odnoklassniki/one-nio/one-nio-Serialization-FAQ)
