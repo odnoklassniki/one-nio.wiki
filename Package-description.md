@@ -2,8 +2,8 @@
 Utility functions for asynchronous execution.
 
 ### one.nio.cluster
-A framework for clients that access a group of multiple service providers.
-The sample implementation of HTTP cluster can be found under test/one/nio/cluster.
+A framework for clients that access a group of multiple service providers.  
+The sample implementation of HTTP cluster can be found under **test/one/nio/cluster**.
 
 ### one.nio.gen
 Utility functions to assist in dynamic bytecode generation using ASM framework.
@@ -30,8 +30,8 @@ Simple API to register and unregister MXBeans.
 Built-in HTTP server for accessing JMX attributes remotely.
 
 ### one.nio.net
-Low level socket I/O API with its own native library.
-Provides Java layer for Linux-specific networking primitives including epoll_wait(), sendfile() etc.
+Low level socket I/O API with its own native library.  
+Provides Java layer for Linux-specific networking primitives including epoll_wait(), sendfile() etc.  
 When running on a system different from Linux/x64, the library falls back to the standard Java implementation based on java.net and java.nio.
 
 ### one.nio.os
@@ -41,20 +41,20 @@ Java wrappers around certain Linux system calls for memory, process and user man
 Contains a generic resource pool as well as the socket pool that may be used for implementing various network clients.
 
 ### one.nio.rpc
-RPC server and client that leverages main features of one-nio library: fast network I/O, serialization and class evolution support.
-A sample remote cache server using one-nio RPC API can be found at test/one/nio/rpc.
+RPC server and client that leverages main features of one-nio library: fast network I/O, serialization and class evolution support.  
+A sample remote cache server using one-nio RPC API can be found at **test/one/nio/rpc**.
 
 ### one.nio.serial
-Object serialization framework. While covering nearly all use cases that standard Java serialization does, one-nio is a way faster and produces much smaller binary representation.
-Utilizes dynamic bytecode generation. Easily deals with private fields, objects that have no public constructor etc. without Reflection overhead.
+Object serialization framework. While covering nearly all use cases that standard Java serialization does, one-nio is a way faster and produces much smaller binary representation.  
+Utilizes dynamic bytecode generation. Easily deals with private fields, objects that have no public constructor etc. without Reflection overhead.  
 Provides the powerful mechanism for resolving class evolution issues. Can also serialize almost any object to JSON.
 
 ### one.nio.server
-An extendable general-purpose implementation of TCP Server based on one-nio networking API.
+An extendable general-purpose implementation of TCP Server based on one-nio networking API.  
 Known to serve more than 100K requests per second.
 
 ### one.nio.util
-Some widely used high performance codecs and other utility functions,-including
+Some widely used high performance codecs and other utility functions, including
  * Base64 encoder/decoder;
  * UTF-8 encoder/decoder;
  * URL encoder/decoder;
