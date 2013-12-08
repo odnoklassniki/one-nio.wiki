@@ -1,0 +1,145 @@
+*** Q: Which classes can be serialized and which can not?
+
+*A:* All classes implementing either =Serializable=, =Externalizable=, =Collection= or =Map= interface can be serialized.
+Technically all other classes also could be, but the limitation is introduced intentionally to decrease the possibility of mistakes.
+
+------
+
+*** Q: What if an object has non-serializable type of a field, e.g. java.lang.Object?
+
+*A:* The type of the field does not matter. What makes sense is the type of the specific object residing in this field. If it is serializable, then everything is OK.
+
+------
+
+*** Q: Do I need to specify serialVersionUID? What does it affect?
+
+*A:* serialVersionUID is simply ignored in one-nio. It can be safely removed.
+
+------
+
+*** Q: How is the unique ID of the class calculated then?
+
+*A:* Unique ID (UID) is given not to the class, but to the serializer. One class can have multiple serializers: one native (built from the local version of the class), and any number of external serializers (received from other servers with different version of this class).
+
+UID is calculated as a hash function of names, types and the order of instance fields.
+
+------
+
+*** Q: Which fields are serialzied?
+
+*A:* All non-static and non-transient fields, just like in standard Java serialization.
+
+------
+
+*** Q: Does a class need to have a public constructor or a default constructor in order to be deserializable?
+
+*A:* No. No constructor is called during deserialization, except for collections and maps (see below).
+
+------
+
+*** Q: Is custom serialization via readObject/writeObject supported?
+
+*A:* There is limited support for readObject/writeObject. These methods will be called, but they should not work with the stream directly. The only stream methods they may call are =defaultReadObject= and =defaultWriteObject=. Other calls will result in exception.
+
+readObject/writeObject may be used for data preparation, e.g. for filling transient fields after deserialization. For more flexible serialization use =Externalizable= interface.
+
+------
+
+*** Q: Is custom serialization via readExternal/writeExternal supported?
+
+*A:* Yes. =Externalizable= is completely supported.
+
+------
+
+*** Q: I get java.lang.NoSuchMethodError: sun.misc.Unsafe.copyMemory.
+
+*A:* Please update JDK to version 6u26 or newer.
+
+------
+
+*** Q: I've got problems with serialization of java.sql.Date and java.sql.Time instances.
+
+*A:* All fields of these classes are transient, therefore our serialization does not work. Please use =java.util.Date= or =java.sql.Timestamp= which have dedicated serializers in one-nio.
+
+------
+
+*** Q: Is there much difference between serializing primitives and wrappers?
+
+*A:* There difference in footprint is minimal: wrappers have one extra byte for the header. For example, =long= occupies 8 bytes while =Long= will take 9 bytes.
+There will be a slight difference in speed, so, if you don't expect nulls, the primitives are preferred.
+
+------
+
+*** Q: What kind of field modifications in a class are backward compatible?
+
+*A:* 
+1. Addition of a new field (which will be initialized with 0 or null);
+2. Field removal (received value for this field will be ignored);
+3. Field reordering;
+4. Field type changes (see below);
+5. Field renaming (when annotated with @Renamed).
+
+------
+
+*** Q: How to rename a field of a serializable class correctly?
+
+*A:* 
+#+BEGIN_EXAMPLE
+class MyClass {
+    @Renamed("oldName")
+    String newName;
+}
+#+END_EXAMPLE
+
+------
+
+*** Q: What is special about serialization of collections?
+
+*A:* Classes implementing =Collection= interface are serialized like an array. The fields of the class do not matter.
+
+The class should have a public default constructor in order to be deserialized. If there is no such a constructor, the class will be deserialized as an =ArrayList=, =LinkedList=, =HashSet= or a =TreeSet=, depending on implemented interfaces.
+
+------
+
+*** Q: What is special about serialization of maps?
+
+*A:* Classes implementing =Map= interface are serialized as key-value pairs. The fields of the class do not matter.
+
+The class should have a public default constructor in order to be deserialized. If there is no such a constructor, the class will be deserialized as a =HashMap= or a =TreeMap=, depending on whether it implements =SortedMap= interface.
+
+------
+
+*** Q: Where do I find if there are any serialization problems related to different versions of my application classes?
+
+*A:* All detected version conflicts are printed to =one.nio.serial.Repository= logger. Look for the messages like
+
+#+BEGIN_EXAMPLE
+WARN  [one.nio.serial.Repository] [11d88aa11ca2e665] Local field is missed in stream: java.lang.Long one.comp.spam.ClientInfoMetadataImpl.currentUserId
+WARN  [one.nio.serial.Repository] [13f21415e8cd1dd3] Stream field is missed locally: int odkl.index.query.ResultItem.audience
+WARN  [one.nio.serial.Repository] Missed local enum constant one.image.server.persistence.ImageType.PROFILE_320
+WARN  [one.nio.serial.Repository] Trying to serialize anonymous class: one.comp.groupphoto.dcache.DGroupPhotoCache$1
+#+END_EXAMPLE
+
+There is also serialization statistics available through JMX MBean =one.nio.serial:type=Serialization=
+
+------
+
+*** Q: How to print the serializer's generated bytecode?
+
+*A:* Run the JVM with the option =-Done.nio.gen.dump=/path/to/generated/files=
+
+You'll find the generated .class files in the given directory.
+
+------
+
+*** Q: Where to find the implementation in the source code?
+
+*A:* Project =one-nio=, package =one.nio.serial=
+
+------
+
+*** Q: Where to look further?
+
+*A:* Slides - [[http://www.slideshare.net/AndreiPangin/pangin-highload]]
+
+Presentation - [[http://www.youtube.com/watch?v=gIh0X-RkftY]]
