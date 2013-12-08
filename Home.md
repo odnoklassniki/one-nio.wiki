@@ -15,4 +15,4 @@ Or you can look at the slides at http://www.slideshare.net/AndreiPangin/pangin-h
 
 [one-nio package description](https://github.com/odnoklassniki/one-nio/wiki/Package-description)
 
-[one-nio serialization FAQ](https://github.com/odnoklassniki/one-nio/wiki/one-nio-Serialization-FAQ)
+[one-nio serialization FAQ](https://github.com/odnoklassniki/one-nio/wiki/Serialization-FAQ)
