@@ -164,10 +164,10 @@ class MovedClass { ... }
 *A:* It depends. The old type will be automatically converted to the new type in the following cases:
 1. The new type is the parent of the old type. No conversion is needed.
 2. The new type is inherited from the old type. The type cast will occur. If the type cast fails, =ClassCastException= will be thrown.
-3. A primitive type => another primitive type. The value will be converted according to general Java language rules, e.g. (long) intValue, (byte) shortValue etc. =boolean= can also be converted to integer types: false <=> 0, true <=> 1.
-4. A primitive type => the wrapper (e.g. long => Long). This is a special case of #7: =Long.valueOf(long)=.
-5. The wrapper => a primitive (e.g. Integer => int). This is a special case of #8: =Integer.intValue()=.
-6. Number => Number (e.g. Integer => Long). The value will be converted through the intermediate primitive type.
+3. A primitive type -> another primitive type. The value will be converted according to general Java language rules, e.g. (long) intValue, (byte) shortValue etc. =boolean= can also be converted to integer types: false <-> 0, true <-> 1.
+4. A primitive type -> the wrapper (e.g. long -> Long). This is a special case of #7: =Long.valueOf(long)=.
+5. The wrapper -> a primitive (e.g. Integer -> int). This is a special case of #8: =Integer.intValue()=.
+6. Number -> Number (e.g. Integer -> Long). The value will be converted through the intermediate primitive type.
 7. Invocation of =public static NewClass valueOf(OldClass)=, if the method exists.
 8. Invocation of =public NewClass anyMethodName()=, if the method exists.
 
