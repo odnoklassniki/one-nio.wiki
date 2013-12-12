@@ -91,9 +91,9 @@ class MyClass {
 }
 #+END_EXAMPLE
 
-*(!)* It is not recommended to mix field renaming with other modifications in a single update.
+*(!)* It is not recommended to mix field renaming with other modifications in a single software release deployment.
 
-*(i)* After the update, as soon as all servers and clients obtain the class with the field renamed, the annotation can be removed.
+*(i)* After successful deployment of a new version, as soon as all servers and clients obtain the class with the field renamed, this annotation can be removed.
 
 ------
 
@@ -110,7 +110,7 @@ class NewClass { ... }
 
 *(!)* Do not rename classes occuring in signatures of remote methods. Otherwise there will be no backward compatibility of the remote service.
 
-*(i)* After the update, as soon as all servers and clients obtain the class with new name, the annotation can be removed.
+*(i)* After successful deployment of a new version, as soon as all servers and clients obtain the class with the field renamed, this annotation can be removed.
 
 ------
 
@@ -141,7 +141,7 @@ class MovedClass { ... }
 
 *** Q: What happens if I change a name or a signature of a remote method?
 
-*A:* The new method will be incompatible with an old one. In order to do such kind of refactoring, create a new method (with different name or signature) without removing a new one. After an update, when the old method is not used any more, it can be safely removed. We will probably add =@Renamed= annotation support for methods in the future.
+*A:* The new method will be incompatible with an old one. In order to do such kind of refactoring, create a new method (with different name or signature) without removing a new one. After an successful deployment of a new version, when the old method is not used any more, it can be safely removed. We will probably add =@Renamed= annotation support for methods in the future.
 
 ------
 
@@ -194,7 +194,7 @@ class MovedClass { ... }
 2. if a constant is renamed but its position remained the same, the values will also be matched correctly;
 3. if one side receives a constant which it does not know, it will be silently replaced with null.
 
-*(!)* To avoid conflicts, do not rename and reorder constants together within a single change.
+*(!)* To avoid conflicts, do not rename and reorder constants together within a single new release deployment.
 
 ------
 
@@ -234,12 +234,6 @@ There is also serialization statistics available through JMX MBean =one.nio.seri
 *A:* Run the JVM with the option =-Done.nio.gen.dump=/path/to/generated/files=
 
 You'll find the generated .class files in the given directory.
-
-------
-
-*** Q: Where to find the implementation in the source code?
-
-*A:* Project =one-nio=, package =one.nio.serial=
 
 ------
 
