@@ -23,7 +23,7 @@ A range of tools for managing off-heap memory.
  * **FixedSizeAllocator**: exremely fast lock-free allocator that manages chunks of the fixed size.
  * **LongHashSet**, **LongLongHashMap**, **LongObjectHashMap**: off-heap lock-free hash tables with 64-bit keys.
  * **OffheapMap**: an abstraction for building general purpose off-heap hash tables.
- * **OffheapFifoCache**: implementation of Long->byte[] off-heap cache described in the presentation.
+ * **SharedMemory*Map**: a generic solution for caching data in shared memory or memory-mapped files.
 
 ### one.nio.mgt
 Simple API to register and unregister MXBeans.
