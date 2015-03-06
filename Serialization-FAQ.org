@@ -86,7 +86,7 @@ There will be a slight difference in speed, so, if you don't expect nulls, the p
 *A:* 
 #+BEGIN_EXAMPLE
 class MyClass {
-    @Renamed("oldName")
+    @Renamed(from = "oldName")
     String newName;
 }
 #+END_EXAMPLE
@@ -104,7 +104,7 @@ class MyClass {
 #+BEGIN_EXAMPLE
 package one.comp.somepackage;
  
-@Renamed("one.comp.somepackage.OldClass")
+@Renamed(from = "one.comp.somepackage.OldClass")
 class NewClass { ... }
 #+END_EXAMPLE
 
@@ -121,7 +121,7 @@ class NewClass { ... }
 #+BEGIN_EXAMPLE
 package one.comp.newpackage;
  
-@Renamed("one.comp.oldpackage.MovedClass")
+@Renamed(from = "one.comp.oldpackage.MovedClass")
 class MovedClass { ... }
 #+END_EXAMPLE
 
