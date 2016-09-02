@@ -25,7 +25,7 @@ UID is calculated as a hash function of names, types and the order of instance f
 
 ------
 
-*** Q: Which fields are serialzied?
+*** Q: Which fields are serialized?
 
 *A:* All non-static and non-transient fields, just like in standard Java serialization.
 
