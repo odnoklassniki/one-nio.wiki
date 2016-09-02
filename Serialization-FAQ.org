@@ -141,7 +141,7 @@ class MovedClass { ... }
 
 *** Q: What happens if I change a name or a signature of a remote method?
 
-*A:* The new method will be incompatible with an old one. In order to do such kind of refactoring, create a new method (with different name or signature) without removing a new one. After an successful deployment of a new version, when the old method is not used any more, it can be safely removed. We will probably add =@Renamed= annotation support for methods in the future.
+*A:* The new method will be incompatible with an old one. In order to do such kind of refactoring, create a new method (with different name or signature) without removing an old one. After an successful deployment of a new version, when the old method is not used any more, it can be safely removed. We will probably add =@Renamed= annotation support for methods in the future.
 
 ------
 
