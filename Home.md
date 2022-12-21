@@ -1,8 +1,6 @@
 ### Welcome to the one-nio wiki!
 
-one-nio is a library for building high performance Java servers.  
-
-It features OS capabilities and JDK internal APIs essential for making your high load applications get maximum of the underlying system.
+one-nio is a library for building high performance Java servers.  It features OS capabilities and JDK internal APIs essential for making your high load applications get maximum of the underlying system.
 
 ### one-nio highlights
  * Own native socket library.
